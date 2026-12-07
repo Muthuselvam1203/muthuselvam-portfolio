@@ -726,3 +726,41 @@ document.addEventListener('DOMContentLoaded', function () {
 
     console.log('Portfolio initialized successfully with premium effects!');
 });
+// ========================================
+// INTRO VIDEO ANIMATION
+// ========================================
+
+document.addEventListener("DOMContentLoaded", function () {
+    const introScreen = document.getElementById("intro-screen");
+    const introVideo = document.getElementById("intro-video");
+
+    if (!introScreen || !introVideo) return;
+
+    document.body.classList.add("intro-active");
+
+    let introClosed = false;
+
+    function closeIntro() {
+        if (introClosed) return;
+
+        introClosed = true;
+
+        introScreen.classList.add("hide");
+        document.body.classList.remove("intro-active");
+
+        setTimeout(() => {
+            introScreen.remove();
+        }, 700);
+    }
+
+    // Close when video finishes
+    introVideo.addEventListener("ended", closeIntro);
+
+    // Close if video cannot load
+    introVideo.addEventListener("error", closeIntro);
+
+    // Start video automatically
+    introVideo.play().catch(() => {
+        closeIntro();
+    });
+});
